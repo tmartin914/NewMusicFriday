@@ -1,0 +1,19 @@
+{
+  "name": "new-music-friday",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local UI to pick artists + a weekly GitHub Action that builds a playlist of their releases from the last month and emails it.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "generate": "node generate.js",
+    "generate:email": "node generate.js --email",
+    "setup:github": "node scripts/setup-github.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.10.1"
+  }
+}

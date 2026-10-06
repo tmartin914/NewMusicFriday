@@ -1,0 +1,59 @@
+name: New Music Friday
+
+on:
+  schedule:
+    # GitHub cron is UTC-only. 12:00 UTC = 8am EDT, 13:00 UTC = 8am EST;
+    # the gate step below keeps whichever one matches New York time right now.
+    - cron: '0 12 * * 5'
+    - cron: '0 13 * * 5'
+  workflow_dispatch:
+
+concurrency:
+  group: new-music-friday
+  cancel-in-progress: false
+
+jobs:
+  build-and-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Only run at 8am New York time
+        id: gate
+        run: |
+          offset=$(TZ=America/New_York date +%z)
+          if [ "${{ github.event_name }}" != "schedule" ] \
+            || { [ "${{ github.event.schedule }}" = "0 12 * * 5" ] && [ "$offset" = "-0400" ]; } \
+            || { [ "${{ github.event.schedule }}" = "0 13 * * 5" ] && [ "$offset" = "-0500" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping: this trigger is not 8am in New York today (offset $offset)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+        if: steps.gate.outputs.run == 'true'
+
+      - name: Build playlist and send email
+        if: steps.gate.outputs.run == 'true'
+        run: node generate.js --email
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          SPOTIFY_AUTHORIZED_AT: ${{ secrets.SPOTIFY_AUTHORIZED_AT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          PLAYLIST_ID: ${{ vars.PLAYLIST_ID }}
+          PLAYLIST_NAME: ${{ vars.PLAYLIST_NAME || 'New Music Friday' }}
+          LOOKBACK_DAYS: ${{ vars.LOOKBACK_DAYS || '30' }}
+          EMAIL_LOOKBACK_DAYS: ${{ vars.EMAIL_LOOKBACK_DAYS || '7' }}

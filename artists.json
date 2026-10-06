@@ -1,0 +1,408 @@
+[
+  {
+    "id": "4mkjpWbFO45SyaHiM9GOVE",
+    "name": "2KBABY",
+    "image": "https://i.scdn.co/image/ab6761610000f178cc18840ae8461e2d3047e426",
+    "url": "https://open.spotify.com/artist/4mkjpWbFO45SyaHiM9GOVE",
+    "addedAt": "2026-10-05T22:22:08.718Z"
+  },
+  {
+    "id": "4IVAbR2w4JJNJDDRFP3E83",
+    "name": "6LACK",
+    "image": "https://i.scdn.co/image/ab6761610000f178db404c3ed5634b2db2926ddf",
+    "url": "https://open.spotify.com/artist/4IVAbR2w4JJNJDDRFP3E83",
+    "addedAt": "2026-10-05T22:22:14.898Z"
+  },
+  {
+    "id": "31W5EY0aAly4Qieq6OFu6I",
+    "name": "A Boogie Wit da Hoodie",
+    "image": "https://i.scdn.co/image/ab6761610000f1784d59ead49c9a6432036b3cc6",
+    "url": "https://open.spotify.com/artist/31W5EY0aAly4Qieq6OFu6I",
+    "addedAt": "2026-10-05T22:13:23.631Z"
+  },
+  {
+    "id": "0Yr4BBpK2dkCp2UsrJ9LZN",
+    "name": "Bankrol Hayden",
+    "image": "https://i.scdn.co/image/ab6761610000f1781d975f81906d217eaee507a5",
+    "url": "https://open.spotify.com/artist/0Yr4BBpK2dkCp2UsrJ9LZN",
+    "addedAt": "2026-10-05T22:12:51.962Z"
+  },
+  {
+    "id": "70gP6Ry4Uo0Yx6uzPIdaiJ",
+    "name": "Bas",
+    "image": "https://i.scdn.co/image/ab6761610000f178765400c3d2b3a23e55008735",
+    "url": "https://open.spotify.com/artist/70gP6Ry4Uo0Yx6uzPIdaiJ",
+    "addedAt": "2026-10-05T22:12:59.355Z"
+  },
+  {
+    "id": "0c173mlxpT3dSFRgMO8XPh",
+    "name": "Big Sean",
+    "image": "https://i.scdn.co/image/ab6761610000f1783d5b14b45d4c3d10d23b03ff",
+    "url": "https://open.spotify.com/artist/0c173mlxpT3dSFRgMO8XPh",
+    "addedAt": "2026-10-05T22:13:08.393Z"
+  },
+  {
+    "id": "4qXC0i02bSFstECuXP2ZpL",
+    "name": "Blxst",
+    "image": "https://i.scdn.co/image/ab6761610000f178e4fdd9d4bbb6b706ac4ad042",
+    "url": "https://open.spotify.com/artist/4qXC0i02bSFstECuXP2ZpL",
+    "addedAt": "2026-10-05T22:13:16.314Z"
+  },
+  {
+    "id": "2EMAnMvWE2eb56ToJVfCWs",
+    "name": "Bryson Tiller",
+    "image": "https://i.scdn.co/image/ab6761610000f178b0ff28b9d4bed74c66901b2b",
+    "url": "https://open.spotify.com/artist/2EMAnMvWE2eb56ToJVfCWs",
+    "addedAt": "2026-10-05T22:13:34.193Z"
+  },
+  {
+    "id": "1anyVhU62p31KFi8MEzkbf",
+    "name": "Chance the Rapper",
+    "image": "https://i.scdn.co/image/ab6761610000f178d4d18d62a36a26fe36b70e2a",
+    "url": "https://open.spotify.com/artist/1anyVhU62p31KFi8MEzkbf",
+    "addedAt": "2026-10-05T22:13:47.926Z"
+  },
+  {
+    "id": "1hmTCch4tWOJmdqkf8nSRA",
+    "name": "charlieonnafriday",
+    "image": "https://i.scdn.co/image/ab6761610000f178d2d7367d76bba1c0fd85043b",
+    "url": "https://open.spotify.com/artist/1hmTCch4tWOJmdqkf8nSRA",
+    "addedAt": "2026-10-05T22:13:52.766Z"
+  },
+  {
+    "id": "3ls1Lwf5mCUgGljvESjcke",
+    "name": "Chini",
+    "image": "https://i.scdn.co/image/ab6761610000f178890970cad48c81b5e5118e97",
+    "url": "https://open.spotify.com/artist/3ls1Lwf5mCUgGljvESjcke",
+    "addedAt": "2026-10-05T22:13:59.668Z"
+  },
+  {
+    "id": "0huGjMyP507tBCARyzSkrv",
+    "name": "Cordae",
+    "image": "https://i.scdn.co/image/ab6761610000f178ae51df7df1042b25f6868482",
+    "url": "https://open.spotify.com/artist/0huGjMyP507tBCARyzSkrv",
+    "addedAt": "2026-10-05T22:14:10.968Z"
+  },
+  {
+    "id": "3TVXtAsR1Inumwj472S9r4",
+    "name": "Drake",
+    "image": "https://i.scdn.co/image/ab6761610000f1784293385d324db8558179afd9",
+    "url": "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4",
+    "addedAt": "2026-10-05T22:14:29.785Z"
+  },
+  {
+    "id": "5MIXBzwGNeUeFAS0o3XBXL",
+    "name": "Dustystaytrue",
+    "image": "https://i.scdn.co/image/ab6761610000f178a3e57b794a533a61898a4be7",
+    "url": "https://open.spotify.com/artist/5MIXBzwGNeUeFAS0o3XBXL",
+    "addedAt": "2026-10-05T22:14:45.610Z"
+  },
+  {
+    "id": "7HkdQ0gt53LP4zmHsL0nap",
+    "name": "Ella Mai",
+    "image": "https://i.scdn.co/image/ab6761610000f1785d6ed813fc2c93765152ff7e",
+    "url": "https://open.spotify.com/artist/7HkdQ0gt53LP4zmHsL0nap",
+    "addedAt": "2026-10-05T22:14:57.223Z"
+  },
+  {
+    "id": "7dGJo4pcD2V6oG8kP0tJRR",
+    "name": "Eminem",
+    "image": "https://i.scdn.co/image/ab6761610000f178a00b11c129b27a88fc72f36b",
+    "url": "https://open.spotify.com/artist/7dGJo4pcD2V6oG8kP0tJRR",
+    "addedAt": "2026-10-05T22:15:02.494Z"
+  },
+  {
+    "id": "6HgEIsWCHekTTfnbOGJa3g",
+    "name": "Fresco Trey",
+    "image": "https://i.scdn.co/image/ab6761610000f17894a557b6cec1e18ea17031c5",
+    "url": "https://open.spotify.com/artist/6HgEIsWCHekTTfnbOGJa3g",
+    "addedAt": "2026-10-05T22:15:17.081Z"
+  },
+  {
+    "id": "662lI9CXPZ0a6ou4CkLr0G",
+    "name": "GRAHAM",
+    "image": "https://i.scdn.co/image/ab6761610000f17868030243d5845e115b33572b",
+    "url": "https://open.spotify.com/artist/662lI9CXPZ0a6ou4CkLr0G",
+    "addedAt": "2026-10-05T22:15:41.423Z"
+  },
+  {
+    "id": "6ASri4ePR7RlsvIQgWPJpS",
+    "name": "iann dior",
+    "image": "https://i.scdn.co/image/ab6761610000f1781df5b51522294de652625947",
+    "url": "https://open.spotify.com/artist/6ASri4ePR7RlsvIQgWPJpS",
+    "addedAt": "2026-10-05T22:15:52.761Z"
+  },
+  {
+    "id": "6aiFCgyKNwF9Rv5TOxnE8E",
+    "name": "IDK",
+    "image": "https://i.scdn.co/image/ab6761610000f1787e77db8c1f2914a6dfb2b857",
+    "url": "https://open.spotify.com/artist/6aiFCgyKNwF9Rv5TOxnE8E",
+    "addedAt": "2026-10-05T22:15:58.586Z"
+  },
+  {
+    "id": "6l3HvQ5sa6mXTsMTB19rO5",
+    "name": "J. Cole",
+    "image": "https://i.scdn.co/image/ab6761610000f178c401ea77e86ee984b1ba9fc2",
+    "url": "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5",
+    "addedAt": "2026-10-05T22:16:07.678Z"
+  },
+  {
+    "id": "2LIk90788K0zvyj2JJVwkJ",
+    "name": "Jack Harlow",
+    "image": "https://i.scdn.co/image/ab6761610000f178f7019a4ae65738627db5c56c",
+    "url": "https://open.spotify.com/artist/2LIk90788K0zvyj2JJVwkJ",
+    "addedAt": "2026-10-05T22:16:12.868Z"
+  },
+  {
+    "id": "5ZS223C6JyBfXasXxrRqOk",
+    "name": "Jhené Aiko",
+    "image": "https://i.scdn.co/image/ab6761610000f178a549c55ea928defc166d971e",
+    "url": "https://open.spotify.com/artist/5ZS223C6JyBfXasXxrRqOk",
+    "addedAt": "2026-10-05T22:16:25.104Z"
+  },
+  {
+    "id": "3DGlTwdM5Dim9XQipb3jMf",
+    "name": "Jordan Ward",
+    "image": "https://i.scdn.co/image/ab6761610000f17846d91efcc940159d267b503d",
+    "url": "https://open.spotify.com/artist/3DGlTwdM5Dim9XQipb3jMf",
+    "addedAt": "2026-10-05T22:16:33.571Z"
+  },
+  {
+    "id": "6C1ohJrd5VydigQtaGy5Wa",
+    "name": "Joyner Lucas",
+    "image": "https://i.scdn.co/image/ab6761610000f178f94c47d61b62caf79c57b091",
+    "url": "https://open.spotify.com/artist/6C1ohJrd5VydigQtaGy5Wa",
+    "addedAt": "2026-10-05T22:16:48.864Z"
+  },
+  {
+    "id": "4MCBfE4596Uoi2O4DtmEMz",
+    "name": "Juice WRLD",
+    "image": "https://i.scdn.co/image/ab6761610000f17823a60030944f7853c21565ef",
+    "url": "https://open.spotify.com/artist/4MCBfE4596Uoi2O4DtmEMz",
+    "addedAt": "2026-10-05T22:16:43.136Z"
+  },
+  {
+    "id": "5K4W6rqBFWDnAN6FQUkS6x",
+    "name": "Kanye West",
+    "image": "https://i.scdn.co/image/ab6761610000f1786e835a500e791bf9c27a422a",
+    "url": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x",
+    "addedAt": "2026-10-05T22:16:58.666Z"
+  },
+  {
+    "id": "2YZyLoL8N0Wb9xBt1NhZWg",
+    "name": "Kendrick Lamar",
+    "image": "https://i.scdn.co/image/ab6761610000f17839ba6dcd4355c03de0b50918",
+    "url": "https://open.spotify.com/artist/2YZyLoL8N0Wb9xBt1NhZWg",
+    "addedAt": "2026-10-05T22:17:11.220Z"
+  },
+  {
+    "id": "6LuN9FCkKOj5PcnpouEgny",
+    "name": "Khalid",
+    "image": "https://i.scdn.co/image/ab6761610000f1788f77c3eddc1869e9542b04bc",
+    "url": "https://open.spotify.com/artist/6LuN9FCkKOj5PcnpouEgny",
+    "addedAt": "2026-10-05T22:17:16.933Z"
+  },
+  {
+    "id": "7jZMxhsB8djyIbYmoiJSTs",
+    "name": "Kiana Ledé",
+    "image": "https://i.scdn.co/image/ab6761610000f178df666c92b7aa8f123c54bfe4",
+    "url": "https://open.spotify.com/artist/7jZMxhsB8djyIbYmoiJSTs",
+    "addedAt": "2026-10-05T22:17:22.733Z"
+  },
+  {
+    "id": "6KZDXtSj0SzGOV705nNeh3",
+    "name": "Kid Ink",
+    "image": "https://i.scdn.co/image/ab6761610000f178f4904a817005f3b96f4e6e53",
+    "url": "https://open.spotify.com/artist/6KZDXtSj0SzGOV705nNeh3",
+    "addedAt": "2026-10-05T22:17:29.961Z"
+  },
+  {
+    "id": "2AfU5LYBVCiCtuCCfM7uVX",
+    "name": "Kota the Friend",
+    "image": "https://i.scdn.co/image/ab6761610000f178305f14af938528751d1fc9de",
+    "url": "https://open.spotify.com/artist/2AfU5LYBVCiCtuCCfM7uVX",
+    "addedAt": "2026-10-05T22:17:45.712Z"
+  },
+  {
+    "id": "1tqhsYv8yBBdwANFNzHtcr",
+    "name": "Lil Dicky",
+    "image": "https://i.scdn.co/image/ab6761610000f178fd1780645d82ecbc3b5253cb",
+    "url": "https://open.spotify.com/artist/1tqhsYv8yBBdwANFNzHtcr",
+    "addedAt": "2026-10-05T22:17:57.071Z"
+  },
+  {
+    "id": "7d3WFRME3vBY2cgoP38RDo",
+    "name": "Lil Skies",
+    "image": "https://i.scdn.co/image/ab6761610000f1781c91ee64878b36dcee243160",
+    "url": "https://open.spotify.com/artist/7d3WFRME3vBY2cgoP38RDo",
+    "addedAt": "2026-10-05T22:18:04.666Z"
+  },
+  {
+    "id": "55Aa2cqylxrFIXC767Z865",
+    "name": "Lil Wayne",
+    "image": "https://i.scdn.co/image/ab6761610000f178998010cd1075921b5faf16b2",
+    "url": "https://open.spotify.com/artist/55Aa2cqylxrFIXC767Z865",
+    "addedAt": "2026-10-05T22:18:11.968Z"
+  },
+  {
+    "id": "1FfDs6OihC3kY6Vfs1p0oa",
+    "name": "Lucas Home",
+    "image": "https://i.scdn.co/image/ab6761610000f1781cbe8c7e1d9076fc7a5a8377",
+    "url": "https://open.spotify.com/artist/1FfDs6OihC3kY6Vfs1p0oa",
+    "addedAt": "2026-10-05T22:18:21.600Z"
+  },
+  {
+    "id": "4LLpKhyESsyAXpc4laK94U",
+    "name": "Mac Miller",
+    "image": "https://i.scdn.co/image/ab6761610000f178ed3b89aa602145fde71a163a",
+    "url": "https://open.spotify.com/artist/4LLpKhyESsyAXpc4laK94U",
+    "addedAt": "2026-10-05T22:18:33.445Z"
+  },
+  {
+    "id": "20sxb77xiYeusSH8cVdatc",
+    "name": "Meek Mill",
+    "image": "https://i.scdn.co/image/ab6761610000f178c34038efa1d3dc91edaee4d1",
+    "url": "https://open.spotify.com/artist/20sxb77xiYeusSH8cVdatc",
+    "addedAt": "2026-10-05T22:18:47.230Z"
+  },
+  {
+    "id": "5G9kmDLg3OeUyj8KVBLzbu",
+    "name": "mike.",
+    "image": "https://i.scdn.co/image/ab6761610000f178ffd5da72efc775534bbf2a1a",
+    "url": "https://open.spotify.com/artist/5G9kmDLg3OeUyj8KVBLzbu",
+    "addedAt": "2026-10-05T22:18:56.933Z"
+  },
+  {
+    "id": "5OyoCvyau6TiGqcCKnDBCR",
+    "name": "Ollie",
+    "image": "https://i.scdn.co/image/ab6761610000f17883e32d19e34ad6e396c7998d",
+    "url": "https://open.spotify.com/artist/5OyoCvyau6TiGqcCKnDBCR",
+    "addedAt": "2026-10-05T22:19:11.966Z"
+  },
+  {
+    "id": "5yOvAmpIR7hVxiS6Ls5DPO",
+    "name": "OMAH LAY",
+    "image": "https://i.scdn.co/image/ab6761610000f17835ba3ee6067196268c5528cb",
+    "url": "https://open.spotify.com/artist/5yOvAmpIR7hVxiS6Ls5DPO",
+    "addedAt": "2026-10-05T22:19:19.046Z"
+  },
+  {
+    "id": "5XDJlfdfbGNJrOJJNxTcdq",
+    "name": "Phora",
+    "image": "https://i.scdn.co/image/ab6761610000f1787cce99c912ecc94d73ccff39",
+    "url": "https://open.spotify.com/artist/5XDJlfdfbGNJrOJJNxTcdq",
+    "addedAt": "2026-10-05T22:19:27.065Z"
+  },
+  {
+    "id": "1W7FNibLa0O0b572tB2w7t",
+    "name": "Pink Sweat$",
+    "image": "https://i.scdn.co/image/ab6761610000f17869bda36cbaa450c1c895b5cc",
+    "url": "https://open.spotify.com/artist/1W7FNibLa0O0b572tB2w7t",
+    "addedAt": "2026-10-05T22:19:31.366Z"
+  },
+  {
+    "id": "246dkjvS1zLTtiykXe5h60",
+    "name": "Post Malone",
+    "image": "https://i.scdn.co/image/ab6761610000f178e17c0aa1714a03d62b5ce4e0",
+    "url": "https://open.spotify.com/artist/246dkjvS1zLTtiykXe5h60",
+    "addedAt": "2026-10-05T22:19:38.118Z"
+  },
+  {
+    "id": "757aE44tKEUQEqRuT6GnEB",
+    "name": "Roddy Ricch",
+    "image": "https://i.scdn.co/image/ab6761610000f17888d7900663b237167c4be332",
+    "url": "https://open.spotify.com/artist/757aE44tKEUQEqRuT6GnEB",
+    "addedAt": "2026-10-05T22:20:08.929Z"
+  },
+  {
+    "id": "7mDU6nMUJnOSY2Hkjz5oqM",
+    "name": "Roy Woods",
+    "image": "https://i.scdn.co/image/ab6761610000f178dc9e4a93c54b2e477060aa29",
+    "url": "https://open.spotify.com/artist/7mDU6nMUJnOSY2Hkjz5oqM",
+    "addedAt": "2026-10-05T22:20:14.993Z"
+  },
+  {
+    "id": "1z7b1Pr1rSlvWRzsW3HOrS",
+    "name": "Russ",
+    "image": "https://i.scdn.co/image/ab6761610000f178d155a3a187977765ffd9e07a",
+    "url": "https://open.spotify.com/artist/1z7b1Pr1rSlvWRzsW3HOrS",
+    "addedAt": "2026-10-05T22:20:20.878Z"
+  },
+  {
+    "id": "0H39MdGGX6dbnnQPt6NQkZ",
+    "name": "SAINt JHN",
+    "image": "https://i.scdn.co/image/ab6761610000f178d39f6882e384376eaf3271a0",
+    "url": "https://open.spotify.com/artist/0H39MdGGX6dbnnQPt6NQkZ",
+    "addedAt": "2026-10-05T22:20:29.759Z"
+  },
+  {
+    "id": "3aQeKQSyrW4qWr35idm0cy",
+    "name": "T-Pain",
+    "image": "https://i.scdn.co/image/ab6761610000f17823981d9ba3b853b4534b80a9",
+    "url": "https://open.spotify.com/artist/3aQeKQSyrW4qWr35idm0cy",
+    "addedAt": "2026-10-05T22:20:49.300Z"
+  },
+  {
+    "id": "4OBJLual30L7gRl5UkeRcT",
+    "name": "T.I.",
+    "image": "https://i.scdn.co/image/ab6761610000f17812057d342f33c61b3768f2bc",
+    "url": "https://open.spotify.com/artist/4OBJLual30L7gRl5UkeRcT",
+    "addedAt": "2026-10-05T22:20:54.409Z"
+  },
+  {
+    "id": "687cZJR45JO7jhk1LHIbgq",
+    "name": "Tems",
+    "image": "https://i.scdn.co/image/ab6761610000f17822d7d6f8981c7a27bf68a382",
+    "url": "https://open.spotify.com/artist/687cZJR45JO7jhk1LHIbgq",
+    "addedAt": "2026-10-05T22:20:59.534Z"
+  },
+  {
+    "id": "4ULO7IGI3M2bo0Ap7B9h8a",
+    "name": "Teyana Taylor",
+    "image": "https://i.scdn.co/image/ab6761610000f178f4cee208869b5b41ddf9c97b",
+    "url": "https://open.spotify.com/artist/4ULO7IGI3M2bo0Ap7B9h8a",
+    "addedAt": "2026-10-05T22:21:05.688Z"
+  },
+  {
+    "id": "2tIP7SsRs7vjIcLrU85W8J",
+    "name": "The Kid LAROI",
+    "image": "https://i.scdn.co/image/ab6761610000f1781cea74b0fa7d098d5e80cd87",
+    "url": "https://open.spotify.com/artist/2tIP7SsRs7vjIcLrU85W8J",
+    "addedAt": "2026-10-05T22:17:35.844Z"
+  },
+  {
+    "id": "0pghUohLPptZWBasy2wmUx",
+    "name": "THEY.",
+    "image": "https://i.scdn.co/image/ab6761610000f1785d387ef37bc9a697c5bf4cb8",
+    "url": "https://open.spotify.com/artist/0pghUohLPptZWBasy2wmUx",
+    "addedAt": "2026-10-05T22:21:13.718Z"
+  },
+  {
+    "id": "7c0XG5cIJTrrAgEC3ULPiq",
+    "name": "Ty Dolla $ign",
+    "image": "https://i.scdn.co/image/ab6761610000f1784ef6e245168c33922bc6df1a",
+    "url": "https://open.spotify.com/artist/7c0XG5cIJTrrAgEC3ULPiq",
+    "addedAt": "2026-10-05T22:21:27.339Z"
+  },
+  {
+    "id": "5LHRHt1k9lMyONurDHEdrp",
+    "name": "Tyga",
+    "image": "https://i.scdn.co/image/ab6761610000f1783b8b4a8b0b7f42576773a52e",
+    "url": "https://open.spotify.com/artist/5LHRHt1k9lMyONurDHEdrp",
+    "addedAt": "2026-10-05T22:21:33.485Z"
+  },
+  {
+    "id": "67nwj3Y5sZQLl72VNUHEYE",
+    "name": "Wale",
+    "image": "https://i.scdn.co/image/ab6761610000f178273bdadffd7138dcbd7b79c3",
+    "url": "https://open.spotify.com/artist/67nwj3Y5sZQLl72VNUHEYE",
+    "addedAt": "2026-10-05T22:21:47.038Z"
+  },
+  {
+    "id": "137W8MRPWKqSmrBGDBFSop",
+    "name": "Wiz Khalifa",
+    "image": "https://i.scdn.co/image/ab6761610000f178c66b0a8c3268f0b6556f64a8",
+    "url": "https://open.spotify.com/artist/137W8MRPWKqSmrBGDBFSop",
+    "addedAt": "2026-10-05T22:21:53.993Z"
+  }
+]

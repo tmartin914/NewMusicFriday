@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Music Friday</title>
+  <style>
+    :root { --bg: #121212; --card: #1e1e1e; --hover: #2a2a2a; --text: #fff; --muted: #a7a7a7; --green: #1db954; --red: #e45858; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 28px; }
+    h2 { font-size: 18px; margin: 32px 0 12px; display: flex; justify-content: space-between; align-items: baseline; }
+    h2 small { color: var(--muted); font-weight: normal; font-size: 13px; }
+    a { color: var(--green); }
+    .muted { color: var(--muted); font-size: 13px; }
+    button, .btn { background: var(--green); color: #000; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 14px; }
+    button:disabled { opacity: .5; cursor: default; }
+    button.ghost { background: transparent; color: var(--muted); border: 1px solid #444; padding: 6px 12px; font-weight: 500; }
+    button.ghost:hover { color: var(--red); border-color: var(--red); }
+    .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type=search] { width: 100%; padding: 14px 16px; border-radius: 8px; border: 1px solid #333; background: var(--card); color: var(--text); font-size: 16px; }
+    .list { display: grid; gap: 6px; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; background: var(--card); border-radius: 8px; }
+    .row:hover { background: var(--hover); }
+    .row img, .row .ph { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #333; flex: none; }
+    .row .name { flex: 1; min-width: 0; }
+    .row .name div:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .panel { background: var(--card); border-radius: 8px; padding: 16px; margin-top: 20px; }
+    .error { color: var(--red); }
+    pre { white-space: pre-wrap; font-size: 12px; color: var(--muted); max-height: 240px; overflow: auto; margin: 10px 0 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>New Music Friday</h1>
+    <div class="bar" id="account"></div>
+  </header>
+
+  <div id="setup" class="panel hidden"></div>
+
+  <div id="app" class="hidden">
+    <div class="panel">
+      <div class="bar" style="justify-content: space-between">
+        <div>
+          <div id="playlistInfo"></div>
+          <div class="muted" id="lastRun"></div>
+        </div>
+        <div class="bar">
+          <label class="muted" id="emailToggle"><input type="checkbox" id="emailMe" /> email me</label>
+          <button id="generateBtn">Generate now</button>
+        </div>
+      </div>
+      <div class="muted" id="cloudInfo" style="margin-top: 8px"></div>
+      <pre id="log" class="hidden"></pre>
+    </div>
+
+    <h2>Search artists</h2>
+    <input type="search" id="search" placeholder="Type an artist name..." autocomplete="off" />
+    <div class="list" id="results" style="margin-top: 8px"></div>
+
+    <h2>Your artists <small id="count"></small></h2>
+    <div class="list" id="artists"></div>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, {
+      ...opts,
+      headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    return data;
+  }
+
+  let status = {};
+  let artists = [];
+
+  function avatar(a) {
+    return a.image ? `<img src="${esc(a.image)}" alt="">` : '<div class="ph"></div>';
+  }
+
+  async function loadStatus() {
+    status = await api('/api/status');
+    if (!status.clientIdSet) {
+      $('setup').innerHTML = 'Add <code>SPOTIFY_CLIENT_ID</code> and <code>SPOTIFY_CLIENT_SECRET</code> to <code>.env</code> and restart the server.';
+      $('setup').classList.remove('hidden');
+      return;
+    }
+    if (!status.loggedIn) {
+      $('setup').innerHTML = `<p>Connect your Spotify account so the playlist can be created for you.</p><a class="btn" href="/login">Connect Spotify</a>`;
+      $('setup').classList.remove('hidden');
+      return;
+    }
+    $('account').innerHTML = `<span class="muted">Connected</span><a class="muted" href="/login">reconnect</a>`;
+    $('app').classList.remove('hidden');
+    renderStatus();
+    await loadArtists();
+  }
+
+  function renderStatus() {
+    $('playlistInfo').innerHTML = status.playlistUrl
+      ? `Playlist: <a href="${esc(status.playlistUrl)}" target="_blank">${esc(status.playlistName)}</a>`
+      : `Playlist <b>${esc(status.playlistName)}</b> will be created on the first run.`;
+    const r = status.lastRun;
+    $('lastRun').innerHTML = (r
+      ? `Last run ${new Date(r.at).toLocaleString()} &middot; ` + (r.error ? `<span class="error">${esc(r.error)}</span>` : `${r.trackCount} tracks`)
+      : 'Never run yet') + ` &middot; Releases from the last ${status.lookbackDays} days`;
+
+    $('emailToggle').classList.toggle('hidden', !status.emailConfigured);
+    const parts = ['GitHub runs this every Friday at 8:00am and emails ' + esc(status.emailTo || 'you') + '.'];
+    const s = status.sync;
+    if (s.status === 'pending' || s.status === 'syncing') parts.push('Saving artist changes to GitHub...');
+    else if (s.status === 'synced') parts.push('Artist list saved to GitHub.');
+    else if (s.status === 'error') parts.push(`<span class="error">Couldn't push artists to GitHub: ${esc(s.error)}</span>`);
+    if (status.secretSync.ok === false) parts.push(`<span class="error">Couldn't update the GitHub Spotify login: ${esc(status.secretSync.error)}</span>`);
+    if (status.loginExpiresAt) {
+      const days = Math.ceil((new Date(status.loginExpiresAt) - Date.now()) / 864e5);
+      const msg = `Spotify login expires ${new Date(status.loginExpiresAt).toLocaleDateString()} (Spotify requires reconnecting every 6 months).`;
+      parts.push(days <= 21 ? `<span class="error">${msg} Click reconnect.</span>` : msg);
+    }
+    $('cloudInfo').innerHTML = parts.join('<br>');
+  }
+
+  // Poll while a GitHub push is in flight so the status line updates.
+  setInterval(async () => {
+    if (!['pending', 'syncing'].includes(status.sync?.status)) return;
+    status = await api('/api/status');
+    renderStatus();
+  }, 1500);
+
+  async function loadArtists() {
+    artists = await api('/api/artists');
+    renderArtists();
+  }
+
+  function renderArtists() {
+    $('count').textContent = artists.length ? `${artists.length} selected` : '';
+    $('artists').innerHTML = artists.length
+      ? artists.map((a) => `
+          <div class="row">
+            ${avatar(a)}
+            <div class="name"><div>${esc(a.name)}</div></div>
+            <button class="ghost" data-remove="${esc(a.id)}">Remove</button>
+          </div>`).join('')
+      : '<p class="muted">No artists yet. Search above to add some.</p>';
+  }
+
+  let lastResults = [];
+  function renderResults() {
+    const saved = new Set(artists.map((a) => a.id));
+    $('results').innerHTML = lastResults.map((a, i) => `
+      <div class="row">
+        ${avatar(a)}
+        <div class="name">
+          <div>${esc(a.name)}</div>
+          <div class="muted">${esc(a.genres.slice(0, 3).join(', '))}</div>
+        </div>
+        ${saved.has(a.id) ? '<span class="muted">Added</span>' : `<button data-add="${i}">Add</button>`}
+      </div>`).join('');
+  }
+
+  let searchTimer;
+  $('search').addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    const q = e.target.value.trim();
+    if (!q) { lastResults = []; renderResults(); return; }
+    searchTimer = setTimeout(async () => {
+      try {
+        lastResults = await api(`/api/search?q=${encodeURIComponent(q)}`);
+        if ($('search').value.trim() === q) renderResults();
+      } catch (err) {
+        $('results').innerHTML = `<p class="error">${esc(err.message)}</p>`;
+      }
+    }, 300);
+  });
+
+  $('results').addEventListener('click', async (e) => {
+    const i = e.target.dataset.add;
+    if (i === undefined) return;
+    const a = lastResults[i];
+    artists = await api('/api/artists', { method: 'POST', body: { id: a.id, name: a.name, image: a.image, url: a.url } });
+    renderArtists();
+    renderResults();
+    refreshStatus();
+  });
+
+  $('artists').addEventListener('click', async (e) => {
+    const id = e.target.dataset.remove;
+    if (!id) return;
+    artists = await api(`/api/artists?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    renderArtists();
+    renderResults();
+    refreshStatus();
+  });
+
+  async function refreshStatus() {
+    status = await api('/api/status');
+    renderStatus();
+  }
+
+  $('generateBtn').addEventListener('click', async () => {
+    const btn = $('generateBtn');
+    btn.disabled = true;
+    btn.textContent = 'Generating...';
+    $('log').classList.remove('hidden');
+    $('log').textContent = 'Working... this can take a minute with lots of artists.';
+    try {
+      const result = await api('/api/generate', { method: 'POST', body: { email: $('emailMe').checked } });
+      $('log').textContent = result.log.join('\n');
+    } catch (err) {
+      $('log').textContent = `Error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Generate now';
+      status = await api('/api/status');
+      renderStatus();
+    }
+  });
+
+  loadStatus().catch((err) => {
+    $('setup').innerHTML = `<span class="error">${esc(err.message)}</span>`;
+    $('setup').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
