@@ -4,7 +4,7 @@ import path from 'node:path';
 import { config, ROOT } from './lib/config.js';
 import { getArtists, saveArtists, getState, getAuth } from './lib/store.js';
 import { createLoginRequest, exchangeCode, isLoggedIn, searchArtists, getLoginExpiry } from './lib/spotify.js';
-import { runGeneration } from './lib/run.js';
+import { runGeneration, collectConcerts } from './lib/run.js';
 import { isEmailConfigured, sendPlaylistEmail } from './lib/email.js';
 import { sync, schedulePublishArtists, setSecret } from './lib/github.js';
 
@@ -115,7 +115,8 @@ const routes = {
     try {
       const result = await runGeneration((m) => lines.push(m));
       if (email && result) {
-        await sendPlaylistEmail(result);
+        const { concerts } = await collectConcerts((m) => lines.push(m));
+        await sendPlaylistEmail({ ...result, concerts });
         lines.push(`Email sent to ${config.emailTo}.`);
       }
       send(res, 200, { log: lines, trackCount: result?.tracks.length ?? 0, playlistUrl: result?.playlist.url });

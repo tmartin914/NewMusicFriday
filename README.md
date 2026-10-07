@@ -4,6 +4,7 @@ A stripped-down version of SpotifyDemo. Pick artists in a local web page; every 
 
 - **Artists** live in `artists.json` in this repo. The local page commits and pushes it automatically when you add or remove someone.
 - **The weekly job** is `.github/workflows/weekly.yml` (free on a private repo). GitHub's scheduler can start a few minutes late.
+- **Concerts** (optional, needs `TICKETMASTER_API_KEY`): the email also lists newly announced Ticketmaster shows within `CONCERT_RADIUS_MILES` (default 25) of Philly. `concerts.json` remembers each artist's Ticketmaster match and which shows were already emailed; only the GitHub Action updates and commits it, so the first email lists every upcoming show and later ones only new announcements.
 - **Your Spotify login** is stored locally in `~/Library/Application Support/NewMusicFriday/data/` and copied to the repo's Actions secrets.
 
 ## One-time setup

@@ -30,11 +30,13 @@ const secrets = {
   GMAIL_USER: config.gmailUser,
   GMAIL_APP_PASSWORD: config.gmailAppPassword,
   EMAIL_TO: config.emailTo,
+  ...(config.ticketmasterKey ? { TICKETMASTER_API_KEY: config.ticketmasterKey } : {}),
 };
 const variables = {
   PLAYLIST_NAME: config.playlistName,
   LOOKBACK_DAYS: String(config.lookbackDays),
   EMAIL_LOOKBACK_DAYS: String(config.emailLookbackDays),
+  CONCERT_RADIUS_MILES: String(config.concertRadiusMiles),
   ...(getState().playlistId ? { PLAYLIST_ID: getState().playlistId } : {}),
 };
 

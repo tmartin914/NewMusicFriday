@@ -8,6 +8,9 @@ on:
     - cron: '0 13 * * 5'
   workflow_dispatch:
 
+permissions:
+  contents: write # commits concerts.json (shows already emailed)
+
 concurrency:
   group: new-music-friday
   cancel-in-progress: false
@@ -57,3 +60,17 @@ jobs:
           PLAYLIST_NAME: ${{ vars.PLAYLIST_NAME || 'New Music Friday' }}
           LOOKBACK_DAYS: ${{ vars.LOOKBACK_DAYS || '30' }}
           EMAIL_LOOKBACK_DAYS: ${{ vars.EMAIL_LOOKBACK_DAYS || '7' }}
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          CONCERT_RADIUS_MILES: ${{ vars.CONCERT_RADIUS_MILES || '25' }}
+
+      - name: Save which shows were emailed
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          [ -f concerts.json ] || exit 0
+          git add concerts.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record emailed shows"
+          git pull --rebase
+          git push
