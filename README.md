@@ -3,7 +3,7 @@
 A stripped-down version of SpotifyDemo. Pick artists in a local web page; every Friday at 8:00am (New York time) a GitHub Action rebuilds a Spotify playlist with everything they released in the last 30 days, then emails you what's new since last Friday: one card per artist listing each new album/EP/single, with a link to the playlist.
 
 - **Artists** live in `artists.json` in this repo. The local page commits and pushes it automatically when you add or remove someone.
-- **The weekly job** is `.github/workflows/weekly.yml` (free on a private repo). GitHub's scheduler can start a few minutes late.
+- **The weekly job** is `.github/workflows/weekly.yml` (free on a private repo). [cron-job.org](https://cron-job.org) starts it at exactly 8:00am New York time via the GitHub API (`workflow_dispatch`), since GitHub's own scheduler often runs hours late. The workflow's own schedule is a backup that only runs if the 8am run didn't succeed.
 - **Concerts** (optional, needs `TICKETMASTER_API_KEY`): the email also lists newly announced Ticketmaster shows within `CONCERT_RADIUS_MILES` (default 25) of Philly. `concerts.json` remembers each artist's Ticketmaster match and which shows were already emailed; only the GitHub Action updates and commits it, so the first email lists every upcoming show and later ones only new announcements.
 - **Your Spotify login** is stored locally in `~/Library/Application Support/NewMusicFriday/data/` and copied to the repo's Actions secrets.
 

@@ -1,15 +1,16 @@
 name: New Music Friday
 
 on:
+  # The 8:00am New York run is triggered by cron-job.org via workflow_dispatch, because GitHub's
+  # own scheduler often starts hours late. This schedule is only a backup: it runs if no
+  # workflow_dispatch run has succeeded in the last 16 hours. 14:00 UTC = 9am EST / 10am EDT.
   schedule:
-    # GitHub cron is UTC-only. 12:00 UTC = 8am EDT, 13:00 UTC = 8am EST;
-    # the gate step below keeps whichever one matches New York time right now.
-    - cron: '0 12 * * 5'
-    - cron: '0 13 * * 5'
+    - cron: '0 14 * * 5'
   workflow_dispatch:
 
 permissions:
   contents: write # commits concerts.json (shows already emailed)
+  actions: read # lets the backup run check whether the 8am run already happened
 
 concurrency:
   group: new-music-friday
@@ -20,17 +21,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Only run at 8am New York time
+      - name: Skip the backup run if the 8am run already succeeded
         id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          offset=$(TZ=America/New_York date +%z)
-          if [ "${{ github.event_name }}" != "schedule" ] \
-            || { [ "${{ github.event.schedule }}" = "0 12 * * 5" ] && [ "$offset" = "-0400" ]; } \
-            || { [ "${{ github.event.schedule }}" = "0 13 * * 5" ] && [ "$offset" = "-0500" ]; }; then
+          if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Skipping: this trigger is not 8am in New York today (offset $offset)."
+            exit 0
+          fi
+          recent=$(gh run list -R "$GITHUB_REPOSITORY" --workflow weekly.yml --event workflow_dispatch \
+            --status success --limit 10 --json createdAt \
+            --jq '[.[] | select((.createdAt | fromdateiso8601) > (now - 57600))] | length')
+          if [ "$recent" -gt 0 ]; then
+            echo "Skipping: the 8am run already sent this week's email."
             echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful 8am run found - running as backup."
+            echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v4
